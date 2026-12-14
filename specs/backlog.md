@@ -3,7 +3,7 @@
 Fases chicas, en orden de implementación, una por historia. Se marca cada fase al mergear su PR y
 el orden se revisa entre fase y fase.
 
-- [ ] **001 · MDA-1** Crear y consultar tickets: cliente, categoría, prioridad y descripción; el
+- [x] **001 · MDA-1** Crear y consultar tickets: cliente, categoría, prioridad y descripción; el
   ticket nace abierto y en nivel 1.
 - [ ] **002 · MDA-2** Asignar y responder tickets: asignar a un agente y registrar respuestas.
 - [ ] **003 · MDA-3** Cerrar tickets.
