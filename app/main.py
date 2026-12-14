@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime, timezone
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 
 from app.db import SessionLocal
 from app.models import Ticket
@@ -28,4 +28,17 @@ def crear_ticket(datos: TicketCrear):
         sesion.add(ticket)
         sesion.commit()
         sesion.refresh(ticket)
+        return TicketLeer.model_validate(ticket)
+
+
+@app.get("/tickets/{ticket_id}", response_model=TicketLeer)
+def ver_ticket(ticket_id: str):
+    try:
+        id_ = uuid.UUID(ticket_id)
+    except ValueError:
+        raise HTTPException(status_code=404, detail="Ticket no encontrado")  # D11
+    with SessionLocal() as sesion:
+        ticket = sesion.get(Ticket, id_)
+        if ticket is None:
+            raise HTTPException(status_code=404, detail="Ticket no encontrado")
         return TicketLeer.model_validate(ticket)
