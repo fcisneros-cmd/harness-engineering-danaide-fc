@@ -19,7 +19,7 @@ def salud():
 def crear_ticket(datos: TicketCrear):
     ticket = Ticket(
         id=uuid.uuid4(),
-        **datos.model_dump(),
+        **datos.model_dump(mode="json"),
         estado="abierto",
         nivel=1,
         creado_en=datetime.now(timezone.utc),

@@ -1,7 +1,15 @@
 import uuid
 from datetime import datetime
+from enum import Enum
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
+
+
+class Prioridad(str, Enum):
+    critica = "critica"
+    alta = "alta"
+    media = "media"
+    baja = "baja"
 
 
 class TicketCrear(BaseModel):
@@ -10,10 +18,15 @@ class TicketCrear(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True, extra="ignore")
 
     cliente_nombre: str = Field(min_length=1)
-    cliente_email: str = Field(min_length=1)
+    cliente_email: EmailStr
     categoria: str = Field(min_length=1)
-    prioridad: str = Field(min_length=1)
-    descripcion: str = Field(min_length=1)
+    prioridad: Prioridad
+    descripcion: str = Field(min_length=1, max_length=2000)
+
+    @field_validator("prioridad", mode="before")
+    @classmethod
+    def prioridad_en_minuscula(cls, valor):
+        return valor.lower() if isinstance(valor, str) else valor
 
 
 class TicketLeer(BaseModel):
