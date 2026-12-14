@@ -21,3 +21,21 @@ def db_engine():
 @pytest.fixture
 def client():
     return TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def tabla_vacia():
+    from sqlalchemy import text
+
+    with engine.begin() as conn:
+        conn.execute(text("TRUNCATE tickets"))
+    yield
+
+
+TICKET_VALIDO = {
+    "cliente_nombre": "Ana Prueba",
+    "cliente_email": "ana.prueba@example.com",
+    "categoria": "Facturación",
+    "prioridad": "alta",
+    "descripcion": "No puedo descargar la factura de noviembre.",
+}
