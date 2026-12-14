@@ -12,6 +12,11 @@ class Prioridad(str, Enum):
     baja = "baja"
 
 
+class Estado(str, Enum):
+    abierto = "abierto"
+    cerrado = "cerrado"
+
+
 class TicketCrear(BaseModel):
     """Lo que carga el agente. Los campos del sistema no existen acá (D4, R7)."""
 

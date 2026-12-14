@@ -21,6 +21,7 @@ afuera, con un PostgreSQL real.
 | D8 | SQLAlchemy 2 + Alembic para la tabla | Migraciones versionadas para las próximas fases | `create_all` al arrancar | R13 |
 | D9 | Tests contra PostgreSQL real en Docker; tabla vacía antes de cada test | Lo pide el stack de la constitución y evita sorpresas de otra base | SQLite en memoria | todos |
 | D10 | 404 con `{"detail": "Ticket no encontrado"}` | Respuesta estándar de FastAPI | 200 con cuerpo vacío | R9 |
+| D12 | Estados válidos para filtrar: `abierto` y `cerrado` (agregada en T6) | `cerrado` llega con MDA-3; filtrarlo no debe dar error | Solo `abierto` | R12 |
 | D11 | Un id sin forma de UUID en `GET /tickets/{id}` → 404 | Para quien consulta, igual no existe | 422 | R9 |
 
 ## Lo que el spec no nombra
